@@ -1,0 +1,4 @@
+interface:
+  display_name: "功能源码导读"
+  short_description: "用一张流程图和实际源码带你读懂这次改动，并接续上次的阅读进度"
+  default_prompt: "用 $explain-feature-source 帮我解释下我们刚刚做的东西。"
