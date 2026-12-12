@@ -1,4 +1,4 @@
 interface:
   display_name: "功能源码导读"
-  short_description: "用白话串起功能链路，结合交互图和关键源码讲透设计，接续阅读进度"
+  short_description: "按场景合讲相关功能，简单逻辑一句带过，关键设计结合图和源码精读"
   default_prompt: "用 $explain-feature-source 帮我解释下我们刚刚做的东西。"
