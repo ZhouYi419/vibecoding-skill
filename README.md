@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `$maintain-prd` | 从构想梳理需求，或同步已确认的业务与交互变更 | 主 PRD、功能 ID 和验收标准 |
 | `$design-architecture` | 首次技术选型、重要架构变化或架构审查 | 架构文档与关键决策 |
-| `$plan-vertical-slices` | 拆分或执行功能任务，安装软件或拉取项目 | 任务卡与可用功能，或可启动的环境与用法 |
+| `$plan-vertical-slices` | 拆分或执行功能任务、修复关键缺陷、验收交付结果，安装软件或拉取项目 | 任务卡与可用功能，或可启动的环境与用法 |
 | `$design-product-ui` | 新页面、视觉优化、原型或 UI 验收 | 可交互原型、UI 规则和实际验收结果 |
 | [`$explain-feature-source`](.agents/skills/explain-feature-source/SKILL.md) | 开发后理解刚完成的功能或带读现有源码 | 按项目接续进度，按场景合讲相关功能，按需配图精读源码 |
 
