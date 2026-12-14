@@ -1,38 +1,40 @@
-# Vibecoding 开发工作流
+# VibeCoding 开发工作流
 
-## Skill 列表
+五个 Codex Skill 共用项目里的需求、架构和任务记录。新项目从需求开始，已有项目可以直接指定任务、修复问题或接着读代码。
 
-| Skill | 适用场景 | 交付物 |
-| --- | --- | --- |
-| `$maintain-prd` | 从构想梳理需求，或同步已确认的业务与交互变更 | 主 PRD、功能 ID 和验收标准 |
-| `$design-architecture` | 首次技术选型、重要架构变化或架构审查 | 架构文档与关键决策 |
-| `$plan-vertical-slices` | 拆分或执行功能任务、修复关键缺陷、验收交付结果，安装软件或拉取项目 | 任务卡与可用功能，或可启动的环境与用法 |
-| `$design-product-ui` | 新页面、视觉优化、原型或 UI 验收 | 可交互原型、UI 规则和实际验收结果 |
-| [`$explain-feature-source`](.agents/skills/explain-feature-source/SKILL.md) | 开发后理解刚完成的功能或带读现有源码 | 按项目接续进度，按场景合讲相关功能，按需配图精读源码 |
+## 从一次任务开始
 
-UI Skill 以米哈游产品页为质量标杆，按项目定位选择风格，包含主视觉选图和裁切、字体与数字排版、动效反馈和窄屏验收规则。
+在 Codex [持续模式](https://learn.chatgpt.com/docs/long-running-work?surface=app)中，给出要完成的范围、验收入口和操作限制即可。普通会话也可以单独使用每个 Skill。
 
-功能完成后，可以对 Codex 说「帮我解释下我们刚刚做的东西」。导读会把同一场景的相关功能放在一起讲，逐条记录进度。普通读写用一两句话说清，确有必要时再结合源码讲设计取舍。多个重点可在图中切换。下次说「继续下一块」即可按当前项目的可用记录接着读。
+> 用 $plan-vertical-slices 把 T01 到 T03 做到可验收。从平时用的桌面入口验证。只暂存，不提交。T04 以后再做。
 
-## 从 GitHub 获取
+如果 T01 需要你确认原型，Codex 会先给出可操作的预览。T02 独立就继续做，T03 若依赖 T01 的写入就等确认。你在中途问一句“这里怎么保存的”，回答后继续原任务。说“先停下，只讲这段”，就暂停开发。
 
-本仓库公开，可通过 GitHub 的 HTTPS 地址克隆。
+> 接着上次那批做。导入超时的任务先查回执，核对目标库里的实际记录。
+
+接手时核对当前代码、运行版本、在途任务与上次验收条件。已有卡片只记录有用的变化、待确认项和下一步。无需另起一份进度表。详见[持续推进与接手](.agents/skills/plan-vertical-slices/references/continuation.md)。
+
+## 按任务选择 Skill
+
+| 入口 | 用法 |
+| --- | --- |
+| [`$maintain-prd`](.agents/skills/maintain-prd/SKILL.md) | 整理产品构想，确定当前功能的规则、边界和验收条件。后续功能按需细化 |
+| [`$design-architecture`](.agents/skills/design-architecture/SKILL.md) | 选择技术方案，用实际代码、数据和运行条件核对关键假设 |
+| [`$plan-vertical-slices`](.agents/skills/plan-vertical-slices/SKILL.md) | 拆任务、持续开发一批功能、修复反复出现的问题、验收或安装启动 |
+| [`$design-product-ui`](.agents/skills/design-product-ui/SKILL.md) | 制作可操作原型，对比实际画面，验收连续交互、反馈和窄屏表现 |
+| [`$explain-feature-source`](.agents/skills/explain-feature-source/SKILL.md) | 按真实使用场景讲解，同项目说“继续下一块”可按已有进度接着读 |
+
+只要规划时，可直接说“整理需求、技术选型和首批任务卡，先不写代码”。进入新功能开发时，沿用已确认的业务规则和适用原型。首次修改产品代码前说明流程、数据、理由和验证方式。检查后只暂存本轮能安全分开的改动。提交、推送和部署按明确授权执行。
+
+## 获取与更新
+
+本分支为 [GPT-Persistent](https://github.com/ZhouYi419/vibecoding-skill/tree/GPT-Persistent)。[GPT-6.3-Before](https://github.com/ZhouYi419/vibecoding-skill/tree/GPT-6.3-Before) 保存迭代前的版本。
 
 ```sh
-git clone https://github.com/ZhouYi419/vibecoding-skill.git
+git clone --branch GPT-Persistent https://github.com/ZhouYi419/vibecoding-skill.git
 ```
 
-克隆后在 Codex 打开 `vibecoding-skill` 根目录，即可使用仓库级 Skill 和 `AGENTS.md`。
-
-## 换电脑或环境后恢复
-
-1. 按上面的命令克隆，或从 GitHub 下载并解压仓库 ZIP。目录里应有 `AGENTS.md` 和 `.agents/skills/`。
-2. **只在一个项目使用**时，将整个 `.agents/skills/` 放入该项目根目录。新项目可以复制 `AGENTS.md` 到根目录，并填写项目约定。已有项目按需合并规则到原有 `AGENTS.md`。
-3. **供本机所有项目使用**时，将 `.agents/skills/` 下的 Skill 目录复制到用户目录下的 `.agents/skills/`。Windows 示例是 `%USERPROFILE%\.agents\skills\`，macOS 与 Linux 使用 `~/.agents/skills/`。若同名 Skill 已经可用，更新对应的现有副本即可。
-4. 在 Codex 打开目标项目，通过 `$` 或 `/skills` 核对上述 Skill 名称。用「按 `AGENTS.md`，把我的产品想法整理成首版 PRD」开始，或者在已有项目中指定要执行的任务卡。小改动按范围使用相关 Skill。
-
-各 Skill 都以各自目录中的 `SKILL.md` 为入口。可保留目录结构直接复用，或按需查看和编辑单个文件。项目自己的 PRD、架构文档和任务卡由各自的仓库管理。
-
-项目自己的 `AGENTS.md`、本机研发文档和 IDE 个人配置按实际路径加入项目的 `.gitignore`。更新共用模板后，对照各项目已有的 `AGENTS.md` 合并适用的变化，保留项目自己的运行和验收约定。
-
-[Codex Skill 目录说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+1. 在目标项目使用时，把所需的 Skill **完整目录**放入项目根目录的 `.agents/skills/`。保留其中的 `SKILL.md`、`references/` 和已有的 `agents/`。可在克隆的仓库中直接查看和试用。
+2. 供个人多个项目使用时，按 [Codex 目录说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) 放在 `~/.agents/skills/`，Windows 对应 `%USERPROFILE%\.agents\skills\`。已有同名安装时，先比对自定义内容，更新正在使用的副本，避免多份版本混用。
+3. 新项目可采用 [AGENTS.md](AGENTS.md) 模板。已有项目仅合并适用条目，保留项目自己的路径、运行方式和验收要求。更新 Skill 不会改写已复制的项目模板。项目私有的研发资料按实际路径排除在提交之外。
+4. 在目标项目确认能找到相应的 `$` 名称。要回到旧版，可在另一目录获取归档分支，对照还原所需目录和模板。维护工作流时可用[行为复测场景](tests/workflow.md)核对改动。
