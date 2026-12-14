@@ -1,4 +1,4 @@
 interface:
-  display_name: "任务规划与持续开发"
-  short_description: "拆分完整功能，按依赖接着做指定任务，从真实入口验收"
+  display_name: "任务规划与开发验收"
+  short_description: "拆分或完成指定任务，按需接续多项开发，从真实入口验收"
   default_prompt: "用 $plan-vertical-slices 核对当前进度，把我指定的任务做到可以实际验收。"
