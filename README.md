@@ -38,7 +38,9 @@
 | [`$design-architecture`](.agents/skills/design-architecture/SKILL.md) | 选择技术方案，用实际代码、数据和运行条件核对关键假设 |
 | [`$plan-vertical-slices`](.agents/skills/plan-vertical-slices/SKILL.md) | 拆任务、持续开发一批功能、修复反复出现的问题、验收或安装启动 |
 | [`$design-product-ui`](.agents/skills/design-product-ui/SKILL.md) | 制作可操作原型，对比实际画面，验收连续交互、反馈和窄屏表现 |
-| [`$explain-feature-source`](.agents/skills/explain-feature-source/SKILL.md) | 按真实使用场景讲解，同项目说“继续下一块”可按已有进度接着读 |
+| [`$explain-feature-source`](.agents/skills/explain-feature-source/SKILL.md) | 同项目说“继续讲下一块”时，从进度接上，先串起一次完整操作，再跨模块合讲相同判断，已讲原理只补差异 |
+
+例如站名、环境和账号都要对照用户原话时，导读会把这条规则讲一次，再对照各处核对什么、对不上怎么办。清单保留原编号，分支只讲了一部分时，下次接着讲剩下的内容。
 
 只要规划时，可直接说“整理需求、技术选型和首批任务卡，先不写代码”。进入新功能开发时，沿用已确认的业务规则和适用原型。首次修改产品代码前说明流程、数据、理由和验证方式。检查后只暂存本轮能安全分开的改动。提交、推送和部署按明确授权执行。
 
@@ -59,4 +61,4 @@ git clone https://github.com/ZhouYi419/vibecoding-skill.git
 
 在仓库根目录运行 `python tests/check_package.py`，离线核对五个目录的模式文件、相对链接和选择规则一致性。检查脚本只用 Python 3 标准库，日常使用无需运行。
 
-按[行为复测场景](tests/workflow.md)另行核对模式选择、切换和交付边界。接手未完成的任务时可参考[批次、等待与恢复](.agents/skills/plan-vertical-slices/references/continuation.md)。
+按[行为复测场景](tests/workflow.md)另行核对模式选择、切换、交付边界和源码导读接续。接手未完成的任务时可参考[批次、等待与恢复](.agents/skills/plan-vertical-slices/references/continuation.md)。

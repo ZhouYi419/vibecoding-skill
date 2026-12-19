@@ -1,4 +1,4 @@
 interface:
   display_name: "功能源码导读"
-  short_description: "按场景合讲相关功能，简单逻辑一句带过，关键设计结合图和源码精读"
+  short_description: "按场景和共同机制合讲源码，已讲原理只补差异，关键设计按需精读"
   default_prompt: "用 $explain-feature-source 帮我解释下我们刚刚做的东西。"
